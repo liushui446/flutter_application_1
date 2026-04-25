@@ -1,0 +1,39 @@
+buildscript {
+  ext.kotlin_version = '1.7.10'
+  repositories {
+    // 正确可用的国内镜像（必须这个顺序）
+    maven { url 'https://maven.aliyun.com/repository/google' }
+    maven { url 'https://maven.aliyun.com/repository/central' }
+    maven { url 'https://maven.aliyun.com/repository/jcenter' }
+    google()
+    mavenCentral()
+  }
+
+  dependencies {
+    classpath "com.android.tools.build:gradle:7.1.2"
+    classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+  }
+}
+
+allprojects {
+  repositories {
+    // 正确可用的国内镜像（必须这个顺序）
+    maven { url 'https://maven.aliyun.com/repository/google' }
+    maven { url 'https://maven.aliyun.com/repository/central' }
+    maven { url 'https://maven.aliyun.com/repository/jcenter' }
+    google()
+    mavenCentral()
+  }
+}
+
+rootProject.buildDir = "../build"
+subprojects {
+  project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+  project.evaluationDependsOn(":app")
+}
+
+tasks.register("clean", Delete) {
+  delete rootProject.buildDir
+}
